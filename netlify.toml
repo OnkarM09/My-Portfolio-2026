@@ -1,5 +1,5 @@
 [build]
-  publish = "dist/my-portfolio"
+  publish = "dist/my-portfolio/browser"
   command = "npm run build"
   functions = "netlify/functions"
 
