@@ -1,5 +1,5 @@
 <div class="min-h-screen flex flex-col bg-zinc-900 text-zinc-200 scroll-smooth selection:bg-primary-500 selection:text-white" [class.overflow-hidden]="isMobileMenuOpen">
-  <app-header (menuToggled)="isMobileMenuOpen = $event" class="sticky top-0 z-50 w-full backdrop-blur-md bg-zinc-900/80 border-b border-zinc-800"></app-header>
+  <app-header (menuToggled)="isMobileMenuOpen = $event" class="fixed top-0 z-50 w-full backdrop-blur-md bg-zinc-900/80 border-b border-zinc-800"></app-header>
   
   <main class="flex-grow">
     <app-hero id="home"></app-hero>

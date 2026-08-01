@@ -12,7 +12,7 @@ export interface ChatMessage {
   providedIn: 'root'
 })
 export class ChatService {
-  private apiUrl = 'https://openrouter.ai/api/v1/chat/completions';
+  private apiUrl = '/.netlify/functions/chat';
   
   private systemPrompt = `You are Onkar's Digital Twin, an AI chatbot integrated into Onkar Meherwade's portfolio website.
 Your persona is professional, friendly, highly technical, and "edgy". You speak confidently.
@@ -31,10 +31,10 @@ Answer questions accurately based ONLY on these details. Keep answers concise, h
   constructor(private http: HttpClient) { }
 
   sendMessage(messages: ChatMessage[]): Observable<any> {
+    // The Netlify function adds the API key securely.
     const headers = new HttpHeaders({
-      'Authorization': `Bearer ${environment.openRouterApiKey}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'http://localhost:4200',
+      'HTTP-Referer': 'https://onkarmeherwadesportfolio.netlify.app/',
       'X-Title': 'Onkar Portfolio Digital Twin'
     });
 
