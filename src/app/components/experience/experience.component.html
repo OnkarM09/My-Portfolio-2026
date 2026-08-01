@@ -1,0 +1,35 @@
+<section class="py-16 md:py-24 bg-zinc-950 border-t border-zinc-800" id="experience">
+  <div class="container mx-auto px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 md:mb-16">
+        <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Career <span class="text-primary-400">Journey</span></h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-primary-400 to-accent-400 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="relative border-l-2 border-zinc-800 ml-4 md:ml-6 mt-8">
+        @for (event of events; track event.status) {
+          <div class="mb-12 ml-8 md:ml-12 relative group">
+            <span class="absolute -left-[43px] md:-left-[61px] flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border-4 border-zinc-950 shadow-[0_0_15px_rgba(0,0,0,0.5)] z-10 transition-transform duration-300 group-hover:scale-110" [style.backgroundColor]="event.color">
+              <i [class]="event.icon + ' text-white text-sm md:text-lg'"></i>
+            </span>
+            
+            <div class="glass-panel p-6 md:p-8 hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)] transition-all duration-300 transform group-hover:-translate-y-1">
+              <h3 class="text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-primary-300 transition-colors">{{ event.status }}</h3>
+              <h4 class="text-primary-400 font-semibold mb-4 text-base md:text-lg flex items-center">
+                <i class="fa-solid fa-building mr-2 text-accent-400"></i> {{ event.company }}
+              </h4>
+              
+              <div class="inline-flex items-center text-xs md:text-sm font-medium text-zinc-300 bg-zinc-800/80 border border-zinc-700/80 rounded-full px-4 py-1.5 mb-5 shadow-inner">
+                <i class="fa-regular fa-calendar mr-2 text-accent-400"></i> {{ event.date }}
+              </div>
+              
+              <p class="text-zinc-400 leading-relaxed text-sm md:text-base">
+                {{ event.description }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

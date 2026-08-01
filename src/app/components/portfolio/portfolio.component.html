@@ -1,0 +1,44 @@
+<section class="py-16 md:py-24 bg-zinc-900 border-t border-zinc-800">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-4">Featured <span class="text-primary-400">Projects</span></h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-primary-400 to-accent-400 mx-auto rounded-full"></div>
+      <p class="text-zinc-400 mt-4 md:mt-6 max-w-2xl mx-auto text-base md:text-lg">A selection of my recent work and placeholder links for future showcases.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
+      @for (project of projects; track project.title) {
+        <div class="group bg-zinc-800/50 border border-zinc-700/50 rounded-xl overflow-hidden hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)] transition-all duration-300 transform hover:-translate-y-1 md:hover:-translate-y-2 flex flex-col h-full">
+          <div class="relative h-40 md:h-48 overflow-hidden bg-zinc-900">
+            <img [src]="project.image" [alt]="project.title" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent opacity-60"></div>
+          </div>
+          
+          <div class="p-5 md:p-6 flex-grow flex flex-col">
+            <h3 class="text-xl md:text-2xl font-display font-bold text-white mb-2 md:mb-3 group-hover:text-primary-400 transition-colors">{{ project.title }}</h3>
+            <p class="text-zinc-400 text-sm md:text-base mb-5 md:mb-6 flex-grow leading-relaxed">{{ project.description }}</p>
+            
+            <div class="flex flex-wrap gap-2 mb-6">
+              @for (tag of project.tags; track tag) {
+                <span class="px-3 py-1 bg-zinc-900/80 border border-zinc-700 rounded-full text-xs font-medium text-primary-300">
+                  {{ tag }}
+                </span>
+              }
+            </div>
+            
+            <div class="flex items-center gap-4 mt-auto pt-4 border-t border-zinc-700/50">
+              <a [href]="project.link" target="_blank" class="inline-flex items-center text-accent-400 hover:text-accent-300 font-medium transition-colors group/link">
+                View Project <i class="pi pi-arrow-right ml-2 text-sm transform group-hover/link:translate-x-1 transition-transform"></i>
+              </a>
+              @if (project.github) {
+                <a [href]="project.github" target="_blank" class="text-zinc-400 hover:text-white transition-colors" title="View Source Code">
+                  <i class="fa-brands fa-github text-xl"></i>
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

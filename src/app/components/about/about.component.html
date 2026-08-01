@@ -1,0 +1,73 @@
+<section class="py-16 md:py-24 bg-zinc-900 border-t border-zinc-800">
+  <div class="container mx-auto px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">About <span class="text-primary-400">Me</span></h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-primary-400 to-accent-400 mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+        <!-- Bio & Education -->
+        <div class="space-y-6 md:space-y-8">
+          <div class="glass-panel p-6 md:p-8 h-fit">
+            <h3 class="text-2xl font-display font-bold text-white mb-6 flex items-center">
+              <i class="fa-solid fa-user-tie text-primary-400 mr-3"></i> Overview
+            </h3>
+            <p class="text-zinc-300 leading-relaxed mb-8">
+              I am a Senior Software Engineer with a strong foundation in modern enterprise architecture. I specialize in crafting robust, scalable, and visually stunning user interfaces using Angular 17+, and architecting powerful backend systems with .NET 9 Web APIs, SQL Server, and Docker. I am passionate about bridging the gap between high-performance UI and complex enterprise ecosystems, with a forward-looking focus on Agentic AI integration.
+            </p>
+            
+            <h4 class="text-xl font-display font-bold text-white mb-4 mt-8 border-b border-zinc-700/50 pb-3 flex items-center">
+              <i class="fa-solid fa-graduation-cap text-accent-400 mr-2 text-lg"></i> Education
+            </h4>
+            <div class="mt-4 bg-zinc-800/40 rounded-lg p-5 border border-zinc-700/50">
+              <p class="font-semibold text-lg text-white">N.B.N. Sinhgad College Of Engineering</p>
+              <p class="text-primary-300 mt-1">B.E., ENTC</p>
+              <p class="text-zinc-500 text-sm mt-2 flex items-center"><i class="fa-regular fa-calendar mr-2"></i> 2016 - 2020</p>
+            </div>
+
+
+          </div>
+        </div>
+
+        <!-- Skills & Certifications -->
+        <div class="space-y-6 md:space-y-8">
+          <div class="glass-panel p-6 md:p-8 h-fit">
+            <h3 class="text-2xl font-display font-bold text-white mb-6 flex items-center">
+              <i class="fa-solid fa-bolt text-accent-400 mr-3"></i> Technical Skills
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              @for (skill of skills; track skill.name) {
+                <div class="p-4 bg-zinc-800/50 border border-zinc-700/50 rounded-xl hover:border-primary-500/50 hover:shadow-[0_0_20px_rgba(139,92,246,0.15)] transition-all">
+                  <div class="flex items-center mb-2">
+                    <i [class]="skill.icon + ' text-xl text-primary-400 mr-3'"></i>
+                    <h4 class="font-semibold text-zinc-100">{{ skill.name }}</h4>
+                  </div>
+                  <p class="text-sm text-zinc-400 leading-relaxed">{{ skill.description }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 md:mt-20">
+        <h3 class="text-2xl md:text-3xl font-display font-bold text-white mb-8 md:mb-10 text-center flex items-center justify-center">
+          <i class="fa-solid fa-certificate text-yellow-400 mr-3 md:mr-4"></i> Certifications & Training
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (cert of certifications; track cert.title) {
+            <div class="glass-panel p-5 md:p-6 flex flex-col hover:border-accent-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.2)] transition-all transform hover:-translate-y-1 h-full">
+              <div class="w-12 h-12 rounded-xl bg-zinc-800/80 flex items-center justify-center border border-zinc-700/80 mb-4 md:mb-5 shadow-inner">
+                <i [class]="cert.icon + ' text-xl text-accent-400'"></i>
+              </div>
+              <h4 class="font-bold text-white text-base md:text-lg leading-tight mb-2">{{ cert.title }}</h4>
+              <p class="text-primary-400 text-xs md:text-sm font-semibold mb-3">{{ cert.issuer }}</p>
+              <p class="text-zinc-400 text-xs md:text-sm leading-relaxed flex-grow">{{ cert.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
